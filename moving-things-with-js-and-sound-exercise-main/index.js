@@ -1,0 +1,64 @@
+// Your code here
+"use strict";
+
+const dodger = document.getElementById("dodger");
+
+
+document.addEventListener("keydown", function (e) {
+  if (e.key === "ArrowLeft") {
+    moveDodgerLeft();
+  }
+
+   if (e.key === "ArrowRight") {
+    moveDodgerRight();
+  }
+
+    if (e.key === "ArrowUp") {
+    moveDodgerUp();
+  }
+
+    if (e.key === "ArrowDown") {
+    moveDodgerDown();
+  }     
+});
+
+
+// Ryk til venstre
+function moveDodgerLeft() {
+  const leftNumbers = dodger.style.left.replace("px", "");
+  const left = parseInt(leftNumbers, 10);
+
+  if (left > 0) {
+    dodger.style.left = `${left - 10}px`;
+  }
+  
+};
+
+// Ryk til højre
+function moveDodgerRight() {
+  const leftNumbers = dodger.style.left.replace("px", "");
+  const left = parseInt(leftNumbers, 10);
+
+  if (left > -1) {
+    dodger.style.left = `${left + 10}px`;
+  }
+};
+
+
+// Ryk op
+function moveDodgerUp() { 
+  const bottomNumbers = dodger.style.bottom.replace("px", "");
+  const bottom = parseInt(bottomNumbers);
+  if (bottom < 380) {
+    dodger.style.bottom = `${bottom + 10}px`;
+  }
+};
+
+// Ryk ned
+function moveDodgerDown() { 
+  const bottomNumbers = dodger.style.bottom.replace("px", "");
+  const bottom = parseInt(bottomNumbers);
+  if (bottom > 0) {
+    dodger.style.bottom = `${bottom - 10}px`;
+  }
+};
